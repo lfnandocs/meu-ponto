@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu Ponto: baixe o app</title>
+<meta name="description" content="Suas batidas, seu banco de horas e o aviso na hora de voltar do almoço. Para quem usa o RHiD na Softcom.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FDD736">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="#inicio"><img src="icone.svg" alt="" width="36" height="36">Meu Ponto</a>
+  <nav aria-label="Seções"><a href="#instalar">Como instalar</a><a href="#privacidade">Privacidade</a><a href="#duvidas">Dúvidas</a></nav>
+</header>
+
+<main>
+  <section class="abertura" id="inicio">
+    <div>
+      <h1>Volte do almoço na hora certa.</h1>
+      <p class="chamada">O Meu Ponto mostra suas batidas e seu banco de horas do RHiD e avisa quando é hora de bater o ponto.</p>
+      <div class="acoes">
+        <a class="botao" href="meu-ponto.apk" download>Baixar para Android</a>
+        <span class="detalhe" id="detalhe">Android 8 ou mais novo</span>
+      </div>
+      <p class="iphone">Versão para iPhone em preparação.</p>
+      <figure class="qr" id="qr" hidden>
+        <div id="qr-imagem"></div>
+        <figcaption>Está no computador? Aponte a câmera do celular para abrir esta página nele.</figcaption>
+      </figure>
+    </div>
+
+    <figure class="aparelho">
+      <div class="tela" role="img" aria-label="Tela Hoje do aplicativo com dados de exemplo: entrada às 08:02, almoço das 12:00 às 13:36 e saída prevista para 18:02. Banco de 1 hora e 20 minutos a favor.">
+        <div class="titulo">Hoje<small>Atualizado às 12:10</small></div>
+        <ul class="cartao batidas">
+          <li class="feita"><span>Entrada<small>batida</small></span><b>08:02</b></li>
+          <li class="feita"><span>Saída para o almoço<small>batida</small></span><b>12:00</b></li>
+          <li><span>Volta do almoço<small>prevista, em 1h26</small></span><b>13:36</b></li>
+          <li><span>Saída<small>prevista</small></span><b>18:02</b></li>
+        </ul>
+        <div class="cartao"><span>Banco a seu favor</span><strong class="favor">1h20</strong><small>Hoje ainda não conta.</small></div>
+      </div>
+      <figcaption>Dados de exemplo</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>O que ele faz por você</h2>
+    <div class="grade">
+      <article><h3>Avisa antes de você esquecer</h3><p>Fim do almoço, hora da saída e limite diário da CLT. Você escolhe entre notificação e ligação, e com quantos minutos de antecedência.</p></article>
+      <article><h3>Respeita o silencioso</h3><p>Com o celular no silencioso ou no vibrar, a ligação só vibra. Dá para mudar isso nos ajustes.</p></article>
+      <article><h3>Calcula sua saída</h3><p>Mostra a que horas sair para cumprir a jornada ou acertar o banco, sem passar do limite da CLT. Você pode simular outro horário de almoço.</p></article>
+      <article><h3>Encontra batidas faltando</h3><p>Lista os dias incompletos e monta a mensagem para pedir a correção ao RH. Se quiser, cruza esses dias com seus casos da Softcom.</p></article>
+    </div>
+  </section>
+
+  <section id="instalar">
+    <h2>Como instalar no Android</h2>
+    <ol class="passos">
+      <li><h3>Baixe o arquivo</h3><p>Abra esta página no celular e toque em <b>Baixar para Android</b>. Se o navegador perguntar, confirme o download.</p></li>
+      <li><h3>Permita a instalação</h3><p>Abra o arquivo baixado. O Android vai pedir para liberar instalações pelo navegador: toque em <b>Configurações</b>, ative <b>Permitir desta fonte</b> e volte.</p></li>
+      <li><h3>Entre com sua conta do RHiD</h3><p>Use o mesmo e-mail e senha. Por enquanto não funciona com CPF nem com verificação em duas etapas.</p></li>
+      <li><h3>Libere os avisos</h3><p>Na tela <b>Hoje</b>, toque em <b>Liberar</b> em cada item que aparecer. Sem isso, o celular pode atrasar ou esconder os avisos.</p></li>
+    </ol>
+    <p class="dica">Depois de instalar, você pode desligar a opção <b>Permitir desta fonte</b>. Para atualizar, baixe de novo aqui e instale por cima: sua conta e seus ajustes continuam.</p>
+  </section>
+
+  <section id="privacidade" class="privacidade">
+    <h2>Seus dados ficam com você</h2>
+    <ul>
+      <li>Sua senha é cifrada no celular e enviada só ao RHiD. Se você conectar os casos, a senha de lá vai só para o sistema de casos.</li>
+      <li>Não há servidor no meio: o app fala direto com esses dois sistemas.</li>
+      <li>O app só consulta. Ele não bate, não altera e não apaga o seu ponto.</li>
+      <li>Em <b>Ajustes</b>, <b>Sair e apagar meus dados</b> remove tudo do aparelho.</li>
+    </ul>
+  </section>
+
+  <section id="duvidas">
+    <h2>Dúvidas</h2>
+    <details><summary>O app bate o ponto por mim?</summary><p>Não. Você continua batendo o ponto do jeito de sempre. O app lê o que já está no RHiD e avisa.</p></details>
+    <details><summary>Bati o ponto e não apareceu. E agora?</summary><p>A batida precisa chegar ao RHiD primeiro. Espere um pouco e toque em <b>Atualizar</b>. Se demorar, confira no próprio RHiD.</p></details>
+    <details><summary>O aviso não chegou.</summary><p>Veja se a tela <b>Hoje</b> pede alguma liberação e se o aviso está ligado em <b>Ajustes</b>. Não use <b>Forçar parada</b>: isso cancela os avisos até você abrir o app de novo.</p></details>
+    <details><summary>O saldo do app vale para o RH?</summary><p>Para o RH, vale o que está no RHiD. O app compara os dois e avisa quando estiverem diferentes.</p></details>
+    <details><summary>Como confiro se o arquivo é o original?</summary><p>Compare o código SHA-256 do arquivo com este:</p><code id="sha">disponível junto com o arquivo publicado</code></details>
+  </section>
+</main>
+
+<footer>
+  <p>Meu Ponto é uma ferramenta interna da Softcom Tecnologia. Não é um aplicativo oficial do RHiD nem da Control iD.</p>
+</footer>
+
+<script src="qrcode.js"></script>
+<script src="versao.js"></script>
+<script>
+  const v = window.MEU_PONTO
+  if (v) {
+    document.getElementById('detalhe').textContent = `Versão ${v.versao}, ${v.tamanho}. Android 8 ou mais novo.`
+    document.getElementById('sha').textContent = v.sha256
+  }
+  // O QR só ajuda quando o endereço abre em outro aparelho.
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+  if (location.protocol.startsWith('http') && !local) {
+    const qr = qrcode(0, 'M')
+    qr.addData(location.origin + location.pathname)
+    qr.make()
+    document.getElementById('qr-imagem').innerHTML = qr.createSvgTag({ scalable: true, margin: 2 })
+    document.getElementById('qr').hidden = false
+  }
+</script>
+</body>
+</html>
