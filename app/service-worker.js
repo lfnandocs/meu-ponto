@@ -1,5 +1,5 @@
 // O deploy troca a versão; cada versão tem seu cache, e a ativação apaga os anteriores.
-const CACHE = 'meuponto-d8d58219c81c'
+const CACHE = 'meuponto-9c475662a6c9'
 const BASICO = ['./', 'pwa.js', 'cofre.js', 'avisos.js', 'icones/icone-192.png']
 
 self.addEventListener('install', e => {
