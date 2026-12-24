@@ -79,3 +79,6 @@ footer { border-top: 1px solid var(--linha); padding-block: 1.75rem 2.5rem; colo
   .qr { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+[hidden] { display: none !important; }
+.simbolo { width: 1.2em; height: 1.2em; vertical-align: -.22em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

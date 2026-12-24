@@ -8,6 +8,13 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FDD736">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
+<!-- Quem adiciona esta página à Tela de Início instala o app: o manifest abre em app/. -->
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="app/icones/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Meu Ponto">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -22,10 +29,11 @@
       <h1>Volte do almoço na hora certa.</h1>
       <p class="chamada">O Meu Ponto mostra suas batidas e seu banco de horas do RHiD e avisa quando é hora de bater o ponto.</p>
       <div class="acoes">
-        <a class="botao" href="meu-ponto.apk" download>Baixar para Android</a>
+        <a class="botao" id="android" href="meu-ponto.apk" download>Baixar para Android</a>
+        <a class="botao" id="ios" href="#iphone" hidden>Instalar no iPhone</a>
         <span class="detalhe" id="detalhe">Android 8 ou mais novo</span>
       </div>
-      <p class="iphone">Versão para iPhone em preparação.</p>
+      <p class="iphone" id="outro"><a href="#iphone">Tem iPhone? Veja como instalar.</a></p>
       <figure class="qr" id="qr" hidden>
         <div id="qr-imagem"></div>
         <figcaption>Está no computador? Aponte a câmera do celular para abrir esta página nele.</figcaption>
@@ -69,11 +77,25 @@
     <p class="dica">Já tem a versão 0.1.0? Baixe de novo aqui e instale por cima, só desta vez: sua conta e suas configurações continuam.</p>
   </section>
 
+  <section id="iphone">
+    <h2>Como instalar no iPhone</h2>
+    <ol class="passos">
+      <li><h3>Abra esta página no Safari</h3><p>Se ela abriu dentro do WhatsApp ou de outro app, escolha abrir no Safari.</p></li>
+      <li><h3>Toque em Compartilhar <svg class="simbolo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg></h3><p>Fica na barra do Safari. Em alguns iPhones, toque antes nos três pontos.</p></li>
+      <li><h3>Escolha Adicionar à Tela de Início <svg class="simbolo" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg></h3><p>Role a lista até achar e toque em <b>Adicionar</b>.</p></li>
+      <li><h3>Abra pelo ícone e entre com sua conta do RHiD</h3><p>Use o mesmo e-mail e senha.</p></li>
+      <li><h3>Toque em Ativar avisos</h3><p>Permita as notificações. Precisa do iOS 16.4 ou mais novo.</p></li>
+    </ol>
+    <p class="dica">A versão do iPhone ainda está em teste. Continue conferindo o ponto como sempre e conte se algum aviso falhar.</p>
+    <p class="dica"><b>Abra o app uma vez por dia, de manhã:</b> isso libera os avisos daquele dia. No iPhone eles chegam como notificação, não como ligação.</p>
+  </section>
+
   <section id="privacidade" class="privacidade">
     <h2>Seus dados ficam com você</h2>
     <ul>
       <li>Sua senha é cifrada no celular e enviada só ao RHiD.</li>
-      <li>Não há servidor no meio: sua senha e seu ponto só trafegam entre o celular e o RHiD.</li>
+      <li>No Android, não há servidor no meio: sua senha e seu ponto só trafegam entre o celular e o RHiD.</li>
+      <li>No iPhone, eles passam por um servidor nosso na Cloudflare, que não guarda sua senha nem seu histórico. Com os avisos ativados, ele guarda seu acesso ao RHiD, cifrado e válido por até 12 horas, e as batidas do dia, para saber a hora de avisar.</li>
       <li>O app só consulta. Ele não bate, não altera e não apaga o seu ponto.</li>
       <li>Em <b>Configurações</b>, <b>Sair e apagar meus dados</b> remove do aparelho sua conta, seu ponto e suas configurações.</li>
     </ul>
@@ -100,6 +122,11 @@
   if (v) {
     document.getElementById('detalhe').textContent = `Versão ${v.versao}, ${v.tamanho}. Android 8 ou mais novo.`
     document.getElementById('sha').textContent = v.sha256
+  }
+  // O iPad se apresenta como Mac; a tela de toque o entrega.
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+    for (const id of ['android', 'detalhe', 'outro']) document.getElementById(id).hidden = true
+    document.getElementById('ios').hidden = false
   }
   // O QR só ajuda quando o endereço abre em outro aparelho.
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
