@@ -4,7 +4,7 @@ window.avisos = (function () {
   const suporta = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && !!meta('chave-push')
   const ID = 'meuponto.avisos.id', ULTIMO = 'meuponto.avisos.ultimo'
   const REENVIAR_APOS = 6 * 3600 * 1000
-  let inscricao = null, falhou = false, avisar = () => {}, fila = Promise.resolve()
+  let inscricao = null, falhou = false, ativando = false, avisar = () => {}, fila = Promise.resolve()
 
   const bytes = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))
   const base64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
@@ -13,6 +13,7 @@ window.avisos = (function () {
     if (!suporta) return 'sem-suporte'
     if (Notification.permission === 'denied') return 'negado'
     if (inscricao) return 'ligado'
+    if (ativando) return 'ativando'
     return falhou ? 'falhou' : 'pedir'
   }
 
@@ -32,6 +33,9 @@ window.avisos = (function () {
     try {
       // O pedido vem antes de qualquer espera: o iPhone só o aceita logo depois do toque.
       if (await Notification.requestPermission() === 'granted') {
+        // A primeira assinatura pode levar vários segundos.
+        ativando = true
+        avisar()
         const registro = await navigator.serviceWorker.ready
         const antiga = await registro.pushManager.getSubscription()
         if (antiga && base64(antiga.options.applicationServerKey) !== meta('chave-push')) await antiga.unsubscribe()
@@ -42,6 +46,7 @@ window.avisos = (function () {
       console.warn('Avisos:', e)
       falhou = true
     }
+    ativando = false
     avisar()
   }
 
