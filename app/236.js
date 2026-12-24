@@ -1,0 +1,1 @@
+"use strict";(globalThis["webpackChunkcompartilhado"]=globalThis["webpackChunkcompartilhado"]||[]).push([[236],{8236:o=>{o.exports=function(){throw new Error("ws does not work in the browser. Browser clients must use the native "+"WebSocket object")}}}]);

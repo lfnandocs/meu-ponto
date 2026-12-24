@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu Ponto</title>
+<meta name="robots" content="noindex">
+<meta name="versao" content="0.1.4">
+<!-- O deploy preenche: endereço de avisos/worker.js, com / no fim, e a chave pública dele para o push. -->
+<meta name="servidor" content="https://meu-ponto.luisf-hard.workers.dev/">
+<meta name="chave-push" content="BOjRholwa0lIDWtiCGjEtLxsHLi6IQwvhNgL3c3jvPXPzAu6FJZ2XdqUyvUqkts2w4zzmO5V8TYl7KHLUJDLJAE">
+<meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131311" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Meu Ponto">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="manifest" href="../manifest.json">
+<style>
+:root { color-scheme: light dark; --fundo: #f7f6f2; --cartao: #fff; --texto: #1a1a18; --suave: #5c594e; --linha: #d6d2c4; }
+@media (prefers-color-scheme: dark) { :root { --fundo: #131311; --cartao: #24231f; --texto: #eceae2; --suave: #b9b5a6; --linha: #45433a; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--fundo); color: var(--texto); font: 1rem/1.45 system-ui, sans-serif; }
+#app { position: fixed; inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+#abrindo { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 1.5rem; text-align: center; background: var(--fundo); z-index: 1; }
+#abrindo img { width: 88px; height: 88px; border-radius: 26px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="abrindo" role="status"><img src="icones/icone-192.png" alt=""><span id="abrindo-texto">Abrindo o Meu Ponto…</span></div>
+
+
+<script src="pwa.js"></script>
+<script src="cofre.js"></script>
+<script src="avisos.js"></script>
+<script>
+  // O app lê a conta de forma síncrona: só começa com o cofre aberto.
+  cofre.abrir().then(avisos.preparar).then(() => {
+    const s = document.createElement('script')
+    s.src = 'compartilhado.js'
+    document.body.append(s)
+  })
+</script>
+</body>
+</html>
