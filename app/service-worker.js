@@ -1,5 +1,5 @@
 // O deploy troca a versão; cada versão tem seu cache, e a ativação apaga os anteriores.
-const CACHE = 'meuponto-4efdb8ec276a'
+const CACHE = 'meuponto-604989fdeadf'
 const BASICO = ['./', 'pwa.js', 'cofre.js', 'avisos.js', 'uso.js', 'icones/icone-192.png']
 // O mesmo texto de avisos/worker.js: o teste não entra na contagem de avisos recebidos.
 const TESTE = 'É assim que os avisos do ponto vão chegar.'
