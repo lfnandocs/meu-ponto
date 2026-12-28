@@ -1,6 +1,8 @@
 // O deploy troca a versão; cada versão tem seu cache, e a ativação apaga os anteriores.
-const CACHE = 'meuponto-b42aa30e1391'
-const BASICO = ['./', 'pwa.js', 'cofre.js', 'avisos.js', 'icones/icone-192.png']
+const CACHE = 'meuponto-4efdb8ec276a'
+const BASICO = ['./', 'pwa.js', 'cofre.js', 'avisos.js', 'uso.js', 'icones/icone-192.png']
+// O mesmo texto de avisos/worker.js: o teste não entra na contagem de avisos recebidos.
+const TESTE = 'É assim que os avisos do ponto vão chegar.'
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASICO.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()))
@@ -15,7 +17,10 @@ self.addEventListener('activate', e => {
 self.addEventListener('push', e => {
   // O iPhone cancela a assinatura de quem recebe push e não mostra nada.
   const corpo = e.data?.text() || 'Abra o app para conferir seu ponto.'
-  e.waitUntil(self.registration.showNotification('Meu Ponto', { body: corpo, icon: 'icones/icone-192.png', lang: 'pt-BR' }))
+  const mostrar = self.registration.showNotification('Meu Ponto', { body: corpo, icon: 'icones/icone-192.png', lang: 'pt-BR' })
+  // Nota para uso.js, que só roda com o app aberto.
+  const anotar = corpo === TESTE ? null : caches.open('uso').then(c => c.put('aviso', new Response('')))
+  e.waitUntil(Promise.all([mostrar, anotar]))
 })
 
 self.addEventListener('notificationclick', e => {
